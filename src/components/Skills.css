@@ -1,0 +1,47 @@
+.skills__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(34px, 6vw, 72px);
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .skills__layout {
+    grid-template-columns: 1fr 1fr;
+  }
+  .skills__head {
+    position: sticky;
+    top: 120px;
+  }
+}
+
+.skills__title {
+  font-size: clamp(2.8rem, 9vw, 6rem);
+}
+.skills__title-line {
+  display: block;
+  line-height: 0.98;
+}
+.skills__note {
+  margin-top: 22px;
+  max-width: 380px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.skills__pill {
+  width: 100%;
+  font-size: 0.8rem;
+  padding-inline: 12px;
+  cursor: default;
+}
+
+@media (max-width: 460px) {
+  .skills__grid {
+    grid-template-columns: 1fr;
+  }
+}

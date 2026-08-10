@@ -1,0 +1,111 @@
+.intro {
+  position: relative;
+  padding-bottom: clamp(48px, 8vw, 96px);
+}
+
+.intro__stage {
+  position: relative;
+  margin-bottom: clamp(40px, 7vw, 90px);
+}
+
+/* slanted stone stripe — echoes the pink diagonals */
+.intro__band {
+  position: relative;
+  height: clamp(380px, 74vh, 760px);
+  display: flex;
+  justify-content: center;
+  background:
+    radial-gradient(60% 50% at 50% 20%, rgba(255, 255, 255, 0.22), transparent 65%),
+    linear-gradient(160deg, var(--stone) 0%, #9c887c 100%);
+  clip-path: polygon(0 3.4%, 100% 0, 100% 96.6%, 0 100%);
+}
+
+/* the centered photo plate */
+.intro__media {
+  position: relative;
+  width: min(58%, 660px);
+  height: 100%;
+  overflow: hidden;
+  will-change: clip-path;
+}
+.intro__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  will-change: transform;
+}
+.intro__over {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+
+/* glowing wipe seam between the two shoots */
+.intro__seam {
+  position: absolute;
+  top: -4%;
+  bottom: -4%;
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--pink-light) 18%,
+    var(--pink) 50%,
+    var(--pink-light) 82%,
+    transparent
+  );
+  box-shadow: 0 0 26px 5px rgba(243, 169, 203, 0.55);
+  pointer-events: none;
+}
+
+.intro__tag {
+  position: absolute;
+  top: clamp(20px, 4vw, 38px);
+  left: var(--gutter);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #241f1c;
+  letter-spacing: 0.02em;
+}
+
+/* the tilted headline crossing the stripe */
+.intro__title {
+  position: absolute;
+  left: clamp(12px, 5vw, 70px);
+  /* sits inside the stripe, its feet crossing the slanted edge */
+  bottom: clamp(-18px, -1vw, -6px);
+  z-index: 3;
+  color: var(--ink);
+  font-size: clamp(2.4rem, 9.2vw, 6.4rem);
+  text-shadow: 0.055em 0.055em 0 rgba(243, 169, 203, 0.85);
+  transform-origin: left bottom;
+  will-change: transform;
+}
+
+.intro__bio-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.intro__bio {
+  max-width: 640px;
+  text-align: right;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 1.4vw, 1.06rem);
+}
+
+@media (max-width: 720px) {
+  .intro__media {
+    width: 78%;
+  }
+  .intro__bio-wrap {
+    align-items: flex-start;
+  }
+  .intro__bio {
+    text-align: left;
+  }
+}

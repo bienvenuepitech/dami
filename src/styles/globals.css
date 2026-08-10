@@ -1,0 +1,333 @@
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  /* palette */
+  --bg: #151515;
+  --bg-soft: #1d1d1d;
+  --bg-elev: #232323;
+  --pink: #f3a9cb;
+  --pink-light: #fbd7e7;
+  --pink-deep: #e281ac;
+  --stone: #cdbcb2;
+  --ink: #151515;
+  --text: #f5f3f1;
+  --muted: #9d9894;
+  --muted-dark: #5b5551;
+  --line: rgba(243, 169, 203, 0.16);
+
+  /* type */
+  --font-display: 'Anton', 'Impact', sans-serif;
+  --font-body: 'Poppins', system-ui, sans-serif;
+
+  /* layout */
+  --maxw: 1240px;
+  --gutter: clamp(22px, 5vw, 64px);
+
+  /* motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* elevation */
+  --shadow-soft: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Lenis owns the scroll — never let the browser smooth-scroll too. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* soft pink bloom sitting behind everything */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(60vw 60vw at 78% -8%, rgba(243, 169, 203, 0.09), transparent 62%),
+    radial-gradient(50vw 50vw at 8% 108%, rgba(243, 169, 203, 0.05), transparent 60%);
+}
+
+/* film grain — gives the flat dark a printed texture */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 8s steps(6) infinite;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  16% { transform: translate(-4%, -3%); }
+  33% { transform: translate(3%, -5%); }
+  50% { transform: translate(-2%, 4%); }
+  66% { transform: translate(4%, 2%); }
+  83% { transform: translate(-3%, 3%); }
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+}
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+input,
+textarea {
+  font-family: inherit;
+}
+::selection {
+  background: var(--pink);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   LAYOUT PRIMITIVES
+   ============================================================ */
+.app {
+  position: relative;
+  z-index: 2;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(72px, 11vw, 140px);
+}
+.section[id] {
+  scroll-margin-top: 90px;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.kicker__index {
+  font-family: var(--font-display);
+  color: var(--pink-deep);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+}
+.kicker__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ============================================================
+   DISPLAY TYPE
+   ============================================================ */
+.display {
+  font-family: var(--font-display);
+  color: var(--pink);
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: 0.005em;
+  font-size: clamp(2.6rem, 7.4vw, 5rem);
+  overflow-wrap: break-word;
+}
+
+.display--tilt {
+  display: inline-block;
+  transform: rotate(-4deg);
+  font-size: clamp(2.6rem, 9vw, 6rem);
+}
+
+/* offset "letterpress" shadow used on the tilted titles.
+   text-shadow (not a ::before clone) so it follows each split character. */
+.display--shadow {
+  text-shadow: 0.075em 0.075em 0 rgba(0, 0, 0, 0.62);
+}
+
+/* splitter output */
+.split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.split-mask.is-space {
+  white-space: pre;
+}
+.split-unit {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ============================================================
+   PILLS / BUTTONS
+   ============================================================ */
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.42s var(--ease), border-color 0.42s var(--ease);
+}
+/* liquid fill that rises from the bottom on hover */
+.pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(101%);
+  transition: transform 0.5s var(--ease);
+  border-radius: inherit;
+}
+.pill:hover::before,
+.pill:focus-visible::before {
+  transform: translateY(0);
+}
+
+.pill--outline {
+  border: 1.5px solid var(--pink);
+  color: var(--pink);
+}
+.pill--outline::before {
+  background: var(--pink);
+}
+.pill--outline:hover,
+.pill--outline:focus-visible {
+  color: var(--ink);
+}
+
+.pill--solid {
+  background: var(--pink);
+  color: var(--ink);
+  border: 1.5px solid var(--pink);
+}
+.pill--solid::before {
+  background: var(--pink-light);
+}
+
+.pill--ghost {
+  border: 1.5px solid var(--line);
+  color: var(--muted);
+}
+.pill--ghost::before {
+  background: var(--pink);
+}
+.pill--ghost:hover,
+.pill--ghost:focus-visible {
+  color: var(--ink);
+  border-color: var(--pink);
+}
+
+/* ============================================================
+   PORTRAIT TREATMENT
+   the studio backdrop is dissolved with a mask + duotone grade
+   so the photos sit inside the dark layout instead of on top of it
+   ============================================================ */
+.portrait {
+  position: relative;
+  overflow: hidden;
+}
+.portrait__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.06) saturate(0.95) brightness(0.95);
+  will-change: transform;
+}
+.portrait__grade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(80% 60% at 60% 15%, rgba(243, 169, 203, 0.18), transparent 70%),
+    linear-gradient(180deg, rgba(21, 21, 21, 0) 45%, rgba(21, 21, 21, 0.55) 100%);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  body::after {
+    animation: none;
+  }
+}

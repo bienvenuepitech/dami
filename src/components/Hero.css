@@ -1,0 +1,229 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(110px, 15vh, 170px) clamp(30px, 6vh, 64px);
+  overflow: clip;
+}
+.hero__inner {
+  width: 100%;
+}
+
+/* pink bloom sitting behind the figure */
+.hero__glow {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 48%;
+  width: min(76vw, 900px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(243, 169, 203, 0.2),
+    rgba(243, 169, 203, 0.05) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* ---------- the portrait, sitting behind the type ---------- */
+/* left:0/right:0 + margin auto (rather than left:50%) so the box is never
+   shrink-to-fit — its width comes straight from the height × the PNG ratio,
+   which is what keeps the transparent type window glued to her silhouette */
+.hero__photo {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin-inline: auto;
+  height: min(94%, 860px);
+  aspect-ratio: 1015 / 1345;
+  will-change: transform, clip-path;
+  pointer-events: none;
+}
+.hero__img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  filter: brightness(1.07) contrast(1.04) saturate(0.98);
+  /* bottom melts into the pink band, right edge dissolves the chair crop */
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 86%, transparent 100%),
+    linear-gradient(to right, #000 88%, transparent 100%);
+  mask-image:
+    linear-gradient(to bottom, #000 86%, transparent 100%),
+    linear-gradient(to right, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  will-change: transform;
+}
+
+/* ---------- headline (layers 1 + 3) ---------- */
+.hero__top {
+  overflow: hidden;
+  margin-bottom: clamp(10px, 2vw, 22px);
+  position: relative;
+  z-index: 4;
+}
+.hero__eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.hero__stage {
+  position: relative;
+  z-index: 2; /* the type runs on top of the portrait */
+  /* horizontal window where the letters go transparent —
+     measured from the photo box in Hero.jsx */
+  --cut-l: 38%;
+  --cut-r: 62%;
+}
+
+.hero__title {
+  display: block;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  /* --hero-size is measured in Hero.jsx so the word spans the column
+     edge to edge, exactly like the mockup. The clamp is the fallback. */
+  font-size: var(--hero-size, min(23.9vw, 18.6rem));
+  line-height: 0.82;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  text-align: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+/* solid pink — hidden across the photo */
+.hero__title--fill {
+  position: relative;
+  color: var(--pink);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0 var(--cut-l),
+    transparent var(--cut-l) var(--cut-r),
+    #000 var(--cut-r) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 0 var(--cut-l),
+    transparent var(--cut-l) var(--cut-r),
+    #000 var(--cut-r) 100%
+  );
+}
+
+/* outline only — visible across the photo */
+.hero__title--outline {
+  position: absolute;
+  top: 0;
+  /* left AND right, so this layer has exactly the same box as the fill
+     layer — otherwise the two masks land in different places */
+  left: 0;
+  right: 0;
+  /* a whisper of fill keeps the letters readable where they cross
+     her (very dark) hair, without hiding the photo */
+  color: rgba(243, 169, 203, 0.13);
+  -webkit-text-stroke: 2px var(--pink);
+  filter: drop-shadow(0 0 10px rgba(243, 169, 203, 0.35));
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0 var(--cut-l),
+    #000 var(--cut-l) var(--cut-r),
+    transparent var(--cut-r) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0 var(--cut-l),
+    #000 var(--cut-l) var(--cut-r),
+    transparent var(--cut-r) 100%
+  );
+}
+
+/* ---------- meta line ---------- */
+.hero__meta {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  margin-top: clamp(24px, 5vw, 52px);
+  font-size: 0.92rem;
+}
+.hero__meta > * {
+  display: inline-block;
+}
+.hero__name {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.hero__handle {
+  color: var(--pink);
+  font-weight: 600;
+}
+
+/* ---------- scroll cue ---------- */
+.hero__cue {
+  position: relative;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(20px, 4vw, 40px);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.35s var(--ease);
+}
+.hero__cue:hover {
+  color: var(--pink);
+}
+.hero__cue-line {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 1px;
+  background: rgba(243, 169, 203, 0.25);
+  overflow: hidden;
+}
+.hero__cue-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--pink);
+  animation: cueSlide 2.2s var(--ease) infinite;
+}
+@keyframes cueSlide {
+  0% { transform: translateX(-100%); }
+  55%, 100% { transform: translateX(100%); }
+}
+
+@media (max-width: 720px) {
+  /* keep her narrower than the word, otherwise every letter would fall
+     inside the transparent window and the pink/outline contrast is lost */
+  .hero__photo {
+    height: min(72%, 500px);
+    max-width: 62vw;
+  }
+  .hero__img {
+    object-position: 50% 18%;
+  }
+  .hero__meta {
+    font-size: 0.8rem;
+  }
+  .hero__title--outline {
+    -webkit-text-stroke-width: 1px;
+  }
+}

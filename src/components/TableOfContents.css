@@ -1,0 +1,51 @@
+.toc__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(38px, 6vw, 70px);
+  align-items: center;
+}
+@media (min-width: 860px) {
+  .toc__layout {
+    grid-template-columns: 1fr 1.05fr;
+  }
+}
+
+.toc__cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.toc__col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.toc__col--offset {
+  margin-top: 34px;
+}
+@media (max-width: 480px) {
+  .toc__col--offset {
+    margin-top: 0;
+  }
+}
+
+.toc__pill {
+  width: 100%;
+  text-align: center;
+  font-size: 0.82rem;
+  padding-inline: 14px;
+}
+
+.toc__title {
+  font-size: clamp(2.6rem, 8.6vw, 6.2rem);
+  text-align: right;
+}
+.toc__title-line {
+  display: block;
+  line-height: 0.98; /* split masks are inline-blocks — keep the lines apart */
+}
+@media (max-width: 859px) {
+  .toc__title {
+    text-align: left;
+  }
+}

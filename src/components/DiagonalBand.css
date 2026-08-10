@@ -1,0 +1,56 @@
+.band {
+  position: relative;
+  height: clamp(70px, 9vw, 118px);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* the rotated pink slab */
+.band__slab {
+  position: absolute;
+  top: 50%;
+  left: -8%;
+  width: 116%;
+  height: clamp(46px, 5.4vw, 76px);
+  background: var(--pink);
+  transform: translateY(-50%) rotate(-3.2deg);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0 18px 60px -28px rgba(243, 169, 203, 0.75);
+}
+
+.band__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.band__group {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.band__item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 34px);
+  padding-right: clamp(18px, 2.4vw, 34px);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  color: var(--ink);
+  font-size: clamp(1rem, 2.1vw, 1.7rem);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.band__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.55;
+  flex: none;
+}

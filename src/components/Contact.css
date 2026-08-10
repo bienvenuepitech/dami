@@ -1,0 +1,155 @@
+.contact__title {
+  font-size: clamp(2.8rem, 9vw, 5.6rem);
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(38px, 5vw, 64px);
+  margin-top: clamp(30px, 4vw, 48px);
+}
+@media (min-width: 880px) {
+  .contact__grid {
+    grid-template-columns: 1fr 1.15fr;
+  }
+}
+
+.contact__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.contact__lead {
+  color: var(--muted);
+  max-width: 340px;
+}
+.contact__mail {
+  position: relative;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  color: var(--pink);
+  font-size: clamp(1.2rem, 3vw, 1.9rem);
+  letter-spacing: 0.01em;
+}
+.contact__mail::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: var(--pink);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.5s var(--ease);
+}
+.contact__mail:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+.contact__phones {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.contact__phones a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.35s var(--ease);
+}
+.contact__phones a:hover {
+  color: var(--pink);
+}
+.contact__phones span {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+  margin-left: 8px;
+}
+
+.contact__place {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.contact__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.contact__social {
+  font-size: 0.78rem;
+  padding: 10px 20px;
+}
+
+/* ---------- form ---------- */
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.contact__field {
+  position: relative;
+  display: block;
+}
+.contact__field input,
+.contact__field textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(243, 169, 203, 0.22);
+  padding: 14px 2px 12px;
+  color: var(--text);
+  font-size: 0.98rem;
+  resize: vertical;
+}
+.contact__field input:focus,
+.contact__field textarea:focus {
+  outline: none;
+}
+.contact__label {
+  position: absolute;
+  left: 2px;
+  top: 14px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  pointer-events: none;
+  transition: transform 0.45s var(--ease), color 0.35s var(--ease),
+    font-size 0.35s var(--ease);
+}
+.contact__field input:focus + .contact__label,
+.contact__field textarea:focus + .contact__label,
+.contact__field input:not(:placeholder-shown) + .contact__label,
+.contact__field textarea:not(:placeholder-shown) + .contact__label {
+  transform: translateY(-22px);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+.contact__underline {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--pink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.55s var(--ease);
+}
+.contact__field input:focus ~ .contact__underline,
+.contact__field textarea:focus ~ .contact__underline {
+  transform: scaleX(1);
+}
+
+.contact__submit {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+.contact__sent {
+  font-size: 0.8rem;
+  color: var(--pink);
+}

@@ -1,0 +1,85 @@
+.ty {
+  position: relative;
+  padding-block: clamp(80px, 12vw, 150px) clamp(50px, 7vw, 90px);
+  text-align: center;
+  overflow: hidden;
+}
+.ty::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(243, 169, 203, 0.35),
+    transparent
+  );
+}
+
+.ty__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.ty__kicker {
+  justify-content: center;
+}
+
+.ty__title {
+  font-size: clamp(2.8rem, 12vw, 7.4rem);
+  margin-bottom: 18px;
+}
+
+.ty__lead {
+  max-width: 420px;
+  color: var(--muted);
+  margin-bottom: 26px;
+}
+
+.ty__meta {
+  display: flex;
+  justify-content: space-between;
+  width: min(340px, 90%);
+  font-size: 0.88rem;
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.ty__handle {
+  color: var(--pink);
+  font-weight: 600;
+}
+
+.ty__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 30px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pink);
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--pink);
+  transition: gap 0.4s var(--ease), opacity 0.3s ease;
+}
+.ty__top:hover {
+  gap: 14px;
+  opacity: 0.75;
+}
+.ty__arrow {
+  transition: transform 0.5s var(--ease);
+}
+.ty__top:hover .ty__arrow {
+  transform: translateY(-4px);
+}
+
+.ty__credit {
+  margin-top: 34px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--muted-dark);
+}

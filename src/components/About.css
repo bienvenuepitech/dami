@@ -1,0 +1,115 @@
+.about__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(40px, 6vw, 78px);
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .about__layout {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
+
+.about__figure {
+  position: relative;
+}
+
+.about__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--bg-elev);
+  cursor: crosshair;
+  will-change: clip-path;
+}
+.about__plate {
+  position: absolute;
+  inset: -8% 0;
+  will-change: transform;
+}
+.about__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  filter: contrast(1.05) saturate(0.96);
+}
+/* the pink-suit plate, hidden until hover */
+.about__swap {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(100% 0% 0% 0%);
+  will-change: clip-path;
+}
+
+/* rotating seal badge */
+.about__seal {
+  position: absolute;
+  right: -22px;
+  bottom: -26px;
+  width: clamp(88px, 12vw, 124px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(21, 21, 21, 0.82);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+}
+.about__seal svg {
+  width: 100%;
+  height: 100%;
+  animation: sealSpin 18s linear infinite;
+}
+.about__seal text {
+  font-family: var(--font-body);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  fill: var(--pink);
+  text-transform: uppercase;
+}
+.about__seal-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pink);
+}
+@keyframes sealSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.about__title {
+  font-size: clamp(2.6rem, 7.6vw, 4.8rem);
+  margin-bottom: 24px;
+}
+.about__text {
+  color: var(--muted);
+  max-width: 560px;
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+}
+.about__principles {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 30px;
+}
+.about__principle {
+  position: relative;
+  padding-left: 28px;
+  font-weight: 500;
+  font-size: 0.98rem;
+}
+.about__principle::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 16px;
+  height: 1.5px;
+  background: var(--pink);
+}
