@@ -9,7 +9,7 @@ const WORD = heroContent.word
 
 /**
  * Mockup hero.
- * The portrait sits in the background; PORTFOLIO runs on top of it.
+ * The portrait sits in the background; the headline runs on top of it.
  * Over the dark ground the letters are solid pink — the moment they cross
  * the photo they turn transparent and only the outline remains.
  *
@@ -165,7 +165,7 @@ export default function Hero({ ready }) {
           ref={img}
           className="hero__img"
           src={images.blackCut}
-          alt={`${identity.fullName}, designer`}
+          alt={identity.fullName}
           fetchpriority="high"
         />
       </div>
@@ -192,7 +192,7 @@ export default function Hero({ ready }) {
 
         <div className="hero__meta">
           <span className="hero__name">{identity.fullName}</span>
-          <span className="hero__handle">{identity.locationShort}</span>
+          <span className="hero__handle">{identity.meta}</span>
         </div>
 
         <button

@@ -9,12 +9,11 @@ export const identity = {
   short: 'Damilola Elizabeth',
   role: 'Customer Service • English Language Support',
   tagline: 'Business Administration Graduate',
+  /* short label shown opposite the name (hero, footer, mobile menu) */
+  meta: 'Business Administration',
   email: 'Ibikunledamilola747@gmail.com',
   phoneNG: '+234 802 646 9251',
-  phoneBJ: '01 93 89 87 98',
   linkedin: 'https://www.linkedin.com/in/ibikunle-damilola-764b12368/',
-  location: 'Akpakpa, Cotonou — Benin Republic',
-  locationShort: 'Cotonou, Benin',
 }
 
 export const images = {
@@ -28,7 +27,7 @@ export const images = {
 }
 
 export const hero = {
-  word: 'PORTFOLIO',
+  word: 'DAMILOLA',
   eyebrow: 'Professional Profile',
 }
 
@@ -89,7 +88,7 @@ export const education = [
   {
     date: '2026',
     title: 'B.Sc. Business Administration',
-    desc: 'Estam University — Cotonou, Benin Republic',
+    desc: 'Estam University — Benin Republic',
   },
   {
     date: '2023',

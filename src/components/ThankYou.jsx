@@ -61,7 +61,7 @@ export default function ThankYou() {
 
         <div className="ty__meta ty__fade">
           <span>{identity.short}</span>
-          <span className="ty__handle">{identity.locationShort}</span>
+          <span className="ty__handle">{identity.meta}</span>
         </div>
 
         <button

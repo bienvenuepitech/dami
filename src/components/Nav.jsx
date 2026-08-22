@@ -148,7 +148,7 @@ export default function Nav() {
             </a>
           ))}
         </nav>
-        <span className="nav__mobile-handle">{identity.handle}</span>
+        <span className="nav__mobile-handle">{identity.meta}</span>
       </div>
     </>
   )

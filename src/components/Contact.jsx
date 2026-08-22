@@ -79,11 +79,7 @@ export default function Contact() {
               <a href={`tel:${identity.phoneNG.replace(/\s/g, '')}`}>
                 {identity.phoneNG} <span>Nigeria</span>
               </a>
-              <a href={`tel:${identity.phoneBJ.replace(/\s/g, '')}`}>
-                {identity.phoneBJ} <span>Benin</span>
-              </a>
             </div>
-            <span className="contact__row contact__place">{identity.location}</span>
             <div className="contact__row contact__socials">
               {socials.map((s) => (
                 <MagneticPill
